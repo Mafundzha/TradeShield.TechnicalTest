@@ -10,8 +10,40 @@ public class DeepestPitAnswer
             return -1;
 
         int maxDepth = -1;
-        int i = 0;
 
-        throw new NotImplementedException("Not completed yet");
+        // loop through the points to get where the starting point
+        for (int P = 0; P < points.Length - 2; P++)
+        {
+            // Check if decline starts above ground
+            if (points[P] < 0)
+                continue;
+
+            int Q = P;
+            bool foundValidQ = false;
+
+            for (int i = P + 1; i < points.Length; i++)
+            {
+
+                // Check if we are still going down
+                if (points[i] < points[i - 1])
+                {
+                    
+                    Q = i;
+                    foundValidQ = true;
+                }
+                else if (points[i] == points[i - 1])
+                {
+                    //flat area,stop
+                    break;
+                }
+                else
+                {
+                    // Started increasing
+                    break;
+                }
+            }
+        }
+
+            throw new NotImplementedException("Not completed yet");
     }
 }
