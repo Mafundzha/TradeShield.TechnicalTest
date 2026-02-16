@@ -84,6 +84,6 @@ public class DeepestPitAnswer
 
         return maxDepth;
 
-        throw new NotImplementedException("Not completed yet");
+
     }
 }
