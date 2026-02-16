@@ -42,8 +42,48 @@ public class DeepestPitAnswer
                     break;
                 }
             }
+
+            if (!foundValidQ || Q == P)
+                continue;
+
+
+            // let's find the R point where it starts increasing again
+            for (int R = Q + 1; R < points.Length; R++)
+            {
+                // Check if strictly increasing from Q to R
+                bool IsIncrease = true;
+
+                for (int i = Q + 1; i <= R; i++)
+                {
+                    if (points[i] <= points[i - 1])
+                    {
+                        IsIncrease = false;
+                        break;
+                    }
+                }
+
+                if (IsIncrease)
+                {
+                    //We Calculate the depth
+                    int depthFromP = points[P] - points[Q];
+                    int depthFromR = points[R] - points[Q];
+                    int depth = Math.Min(depthFromP, depthFromR);
+
+                    if (depth > maxDepth)
+                    {
+                        maxDepth = depth;
+                    }
+                }
+                else
+                {
+                    // If we hit a flat or decreasing point, stop checking from this Q
+                    break;
+                }
+            }
         }
 
-            throw new NotImplementedException("Not completed yet");
+        return maxDepth;
+
+        throw new NotImplementedException("Not completed yet");
     }
 }
