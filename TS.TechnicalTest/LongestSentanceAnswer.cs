@@ -29,10 +29,11 @@ public class LongestSentanceAnswer
                   .Where(word => word.Any(char.IsLetter));
 
             int wordCount = words.Count();
+
             //get the higherst word count
             MWordCounter = Math.Max(MWordCounter, wordCount);
         }
 
-        throw new NotImplementedException("Not completed yet");
+        return MWordCounter;
     }
 }
